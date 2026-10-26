@@ -4,15 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{.Name}} - Groupie Tracker</title>
-    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/style.css?v=4">
 </head>
 <body>
     <header>
-        <a href="/">Groupie Tracker</a>
+        <a href="/">Groupie <span>Tracker</span></a>
     </header>
 
     <main>
-        <p><a href="/">Back to all artists</a></p>
+        <a class="back" href="/">&larr; Back to all artists</a>
 
         <div class="artist">
             {{if .Censored}}
@@ -20,32 +20,37 @@
             {{else}}
             <img src="{{.Image}}" alt="{{.Name}}">
             {{end}}
-            <div>
+            <div class="info">
                 <h1>{{.Name}}</h1>
-                <table>
-                    <tr><th>Creation date</th><td>{{.CreationDate}}</td></tr>
-                    <tr><th>First album</th><td>{{.FirstAlbum}}</td></tr>
-                    <tr>
-                        <th>Members</th>
-                        <td>{{range .Members}}{{.}}<br>{{end}}</td>
-                    </tr>
-                </table>
+                <dl class="facts">
+                    <dt>Creation date</dt>
+                    <dd>{{.CreationDate}}</dd>
+                    <dt>First album</dt>
+                    <dd>{{.FirstAlbum}}</dd>
+                    <dt>Members</dt>
+                    <dd>
+                        <ul class="members">
+                            {{range .Members}}<li>{{.}}</li>{{end}}
+                        </ul>
+                    </dd>
+                </dl>
             </div>
         </div>
 
-        <h2>Concerts</h2>
+        <h2 class="section">Concerts</h2>
         {{if .Concerts}}
-        <table>
-            <tr><th>Location</th><th>Dates</th></tr>
+        <div class="concerts">
             {{range .Concerts}}
-            <tr>
-                <td>{{.Location}}</td>
-                <td>{{range .Dates}}{{.}}<br>{{end}}</td>
-            </tr>
+            <div class="concert">
+                <h3>{{.Location}}</h3>
+                <ul>
+                    {{range .Dates}}<li>{{.}}</li>{{end}}
+                </ul>
+            </div>
             {{end}}
-        </table>
+        </div>
         {{else}}
-        <p>No concerts found.</p>
+        <p class="empty">No concerts found.</p>
         {{end}}
     </main>
 </body>

@@ -4,17 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Error {{.Code}} - Groupie Tracker</title>
-    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/style.css?v=4">
 </head>
 <body>
     <header>
-        <a href="/">Groupie Tracker</a>
+        <a href="/">Groupie <span>Tracker</span></a>
     </header>
 
     <main>
-        <h1>Error {{.Code}}</h1>
-        <p>{{.Message}}</p>
-        <p><a href="/">Go back to the home page</a></p>
+        <div class="error">
+            <p class="code">{{.Code}}</p>
+            <p>{{.Message}}</p>
+            <a class="button" href="/">Go back to the home page</a>
+        </div>
     </main>
 </body>
 </html>
