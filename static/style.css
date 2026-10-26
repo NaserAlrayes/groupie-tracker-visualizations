@@ -1,16 +1,15 @@
-/* Colors and sizes based on the shadcn/ui "zinc" theme */
+/* Palette (same colors on every page = consistency) */
 :root {
-    --background: #ffffff;
-    --foreground: #09090b;
-    --muted: #f4f4f5;
-    --muted-foreground: #71717a;
-    --border: #e4e4e7;
-    --primary: #18181b;
-    --primary-foreground: #fafafa;
-    --ring: #a1a1aa;
-    --radius: 0.75rem;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-    --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    --bg: #0e0f13;
+    --surface: #171920;
+    --surface-2: #1f222b;
+    --text: #f2f2f5;
+    --muted: #9a9cab;
+    --border: #2a2d38;
+    --accent: #ff5c7a;
+    --accent-2: #ffb35c;
+    --gradient: linear-gradient(135deg, var(--accent), var(--accent-2));
+    --radius: 14px;
 }
 
 * {
@@ -19,20 +18,19 @@
 
 body {
     margin: 0;
-    font-family: "Inter", "Segoe UI", system-ui, Arial, sans-serif;
-    background: var(--background);
-    color: var(--foreground);
+    font-family: "Segoe UI", system-ui, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
     line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
 }
 
 a {
-    color: var(--foreground);
+    color: var(--accent);
 }
 
 a:focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 2px;
+    outline: 3px solid var(--accent-2);
+    outline-offset: 3px;
 }
 
 /* Header */
@@ -41,64 +39,63 @@ header {
     position: sticky;
     top: 0;
     z-index: 10;
-    background: rgba(255, 255, 255, 0.8);
+    background: rgba(14, 15, 19, 0.85);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--border);
-    padding: 14px 32px;
+    padding: 18px 32px;
 }
 
 header a {
-    font-size: 18px;
-    font-weight: 700;
-    letter-spacing: -0.3px;
+    color: var(--text);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
     text-decoration: none;
 }
 
 header a span {
-    color: var(--muted-foreground);
-    font-weight: 500;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 main {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 40px 32px 64px;
+    padding: 40px 32px 60px;
 }
 
 /* Page title */
 
 h1 {
-    margin: 0 0 4px;
-    font-size: 32px;
-    font-weight: 700;
-    letter-spacing: -0.8px;
+    margin: 0 0 6px;
+    font-size: 40px;
+    font-weight: 800;
 }
 
 .subtitle {
     margin: 0 0 32px;
-    color: var(--muted-foreground);
+    color: var(--muted);
 }
 
-/* Back link (outline button) */
+/* Back link */
 
 .back {
-    display: inline-flex;
-    align-items: center;
-    height: 36px;
-    padding: 0 14px;
+    display: inline-block;
     margin-bottom: 24px;
+    padding: 8px 16px;
     border: 1px solid var(--border);
-    border-radius: calc(var(--radius) - 4px);
-    background: var(--background);
-    box-shadow: var(--shadow);
-    font-size: 14px;
-    font-weight: 500;
+    border-radius: 999px;
+    color: var(--muted);
     text-decoration: none;
-    transition: background 0.15s;
+    font-weight: 600;
+    transition: color 0.15s, border-color 0.15s;
 }
 
 .back:hover {
-    background: var(--muted);
+    color: var(--text);
+    border-color: var(--accent);
 }
 
 /* Artist grid */
@@ -106,24 +103,25 @@ h1 {
 .artists {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-    gap: 20px;
+    gap: 24px;
 }
 
 .card {
     display: block;
-    background: var(--background);
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    box-shadow: var(--shadow);
     overflow: hidden;
+    color: var(--text);
     text-decoration: none;
-    transition: box-shadow 0.2s, transform 0.2s;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
 .card:hover,
 .card:focus-visible {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-lg);
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: 0 12px 30px rgba(255, 92, 122, 0.2);
 }
 
 .card img,
@@ -132,19 +130,22 @@ h1 {
     width: 100%;
     aspect-ratio: 1;
     object-fit: cover;
-    border-bottom: 1px solid var(--border);
+    transition: transform 0.3s;
+}
+
+.card:hover img {
+    transform: scale(1.05);
 }
 
 .card h2 {
-    font-size: 15px;
-    font-weight: 600;
-    margin: 12px 14px 0;
+    font-size: 17px;
+    margin: 14px 16px 2px;
 }
 
 .card p {
-    margin: 0 14px 14px;
-    color: var(--muted-foreground);
-    font-size: 13px;
+    margin: 0 16px 16px;
+    color: var(--muted);
+    font-size: 14px;
 }
 
 /* Artist page */
@@ -152,23 +153,36 @@ h1 {
 .artist {
     display: flex;
     flex-wrap: wrap;
-    gap: 32px;
-    background: var(--background);
+    align-items: center;
+    gap: 40px;
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 24px;
-    margin-bottom: 40px;
+    padding: 32px;
+    margin-bottom: 48px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Thin gradient line at the top of the artist box */
+.artist::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient);
 }
 
 .artist img,
 .artist .censored {
-    width: 260px;
+    width: 280px;
     max-width: 100%;
     aspect-ratio: 1;
     object-fit: cover;
-    border-radius: calc(var(--radius) - 4px);
-    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
 }
 
 .artist .info {
@@ -178,158 +192,153 @@ h1 {
 
 .facts {
     display: grid;
-    grid-template-columns: 130px 1fr;
-    gap: 0;
+    grid-template-columns: 140px 1fr;
+    gap: 14px 20px;
     margin: 20px 0 0;
-    border-top: 1px solid var(--border);
-}
-
-.facts dt,
-.facts dd {
-    padding: 12px 0;
-    border-bottom: 1px solid var(--border);
-    margin: 0;
 }
 
 .facts dt {
-    color: var(--muted-foreground);
-    font-size: 14px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding-top: 3px;
 }
 
 .facts dd {
-    font-size: 14px;
-    font-weight: 500;
+    margin: 0;
 }
 
-/* Members as badges */
+/* Members shown as small tags */
 .members {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 8px;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
 .members li {
-    background: var(--muted);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
     border-radius: 999px;
-    padding: 2px 10px;
-    font-size: 12px;
-    font-weight: 600;
+    padding: 4px 12px;
+    font-size: 14px;
 }
 
 /* Concerts */
 
 h2.section {
-    margin: 0 0 16px;
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: -0.4px;
+    margin: 0 0 20px;
+    font-size: 26px;
 }
 
 .concerts {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 18px;
 }
 
 .concert {
-    background: var(--background);
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 16px 18px;
+    padding: 18px 20px;
+    transition: border-color 0.2s;
+}
+
+.concert:hover {
+    border-color: var(--accent-2);
 }
 
 .concert h3 {
     margin: 0 0 10px;
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 16px;
     text-transform: capitalize;
+    color: var(--accent-2);
 }
 
 .concert ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
     margin: 0;
     padding: 0;
     list-style: none;
+    font-size: 14px;
+    color: var(--muted);
 }
 
 .concert li {
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 2px 10px;
-    font-size: 12px;
-    color: var(--muted-foreground);
+    padding: 4px 0;
+    border-bottom: 1px dashed var(--border);
+}
+
+.concert li:last-child {
+    border-bottom: none;
 }
 
 .empty {
-    color: var(--muted-foreground);
+    color: var(--muted);
 }
 
 /* Hidden image */
 
 .censored {
-    background: var(--muted);
-    color: var(--muted-foreground);
+    background: var(--surface-2);
+    color: var(--muted);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 14px;
 }
 
 /* Error page */
 
 .error {
-    max-width: 440px;
+    max-width: 480px;
     margin: 60px auto;
     text-align: center;
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 40px 28px;
+    padding: 48px 28px;
 }
 
 .error .code {
-    font-size: 56px;
+    font-size: 80px;
     font-weight: 800;
-    letter-spacing: -2px;
     line-height: 1;
-    margin: 0 0 8px;
+    margin: 0 0 12px;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 .error p {
-    color: var(--muted-foreground);
+    color: var(--muted);
 }
 
-/* Primary button */
 .button {
-    display: inline-flex;
-    align-items: center;
-    height: 40px;
-    padding: 0 18px;
-    margin-top: 12px;
-    background: var(--primary);
-    color: var(--primary-foreground);
-    border-radius: calc(var(--radius) - 4px);
-    font-size: 14px;
-    font-weight: 500;
+    display: inline-block;
+    margin-top: 16px;
+    padding: 12px 24px;
+    background: var(--gradient);
+    color: #111;
+    border-radius: 999px;
     text-decoration: none;
+    font-weight: 700;
     transition: opacity 0.15s;
 }
 
 .button:hover {
-    opacity: 0.9;
+    opacity: 0.85;
 }
 
 /* Small screens */
 
 @media (max-width: 600px) {
     header {
-        padding: 12px 16px;
+        padding: 14px 16px;
     }
 
     main {
@@ -337,25 +346,25 @@ h2.section {
     }
 
     h1 {
-        font-size: 26px;
+        font-size: 30px;
     }
 
     .artists {
         grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
+        gap: 14px;
     }
 
     .artist {
-        padding: 16px;
-        gap: 20px;
+        padding: 20px;
+        gap: 24px;
     }
 
     .facts {
         grid-template-columns: 1fr;
+        gap: 4px;
     }
 
-    .facts dt {
-        border-bottom: none;
-        padding-bottom: 0;
+    .facts dd {
+        margin-bottom: 12px;
     }
 }
